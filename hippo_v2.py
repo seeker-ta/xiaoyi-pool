@@ -45,8 +45,8 @@ def run(mode="thresh", N=80, kin=2, per_block=6, awake=10, sleep=20, cycles=150,
                 pend=rnd.sample(range(N), n)
             else:
                 prog=np.array([ (p.cnt[i]/p.P[i]) if p.T>=p.ref[i] else 0.0 for i in range(N)])
-                if mode=="spring":
-                    pred=2*prog - prog_prev          # 弹簧：压了多少，就弹出去多少
+                if mode=="window":
+                    pred=prog + (prog - prog_prev)   # 扰动窗口：s + λ·e；λ=1 即 2s−h
                 else:
                     pred=prog                        # thresh：只看当前进度
                 pend=list(np.argsort(-pred)[:n])
@@ -61,7 +61,7 @@ def run(mode="thresh", N=80, kin=2, per_block=6, awake=10, sleep=20, cycles=150,
 
 if __name__=="__main__":
     print(f"{'表示':<10}{'IoU':>7}   （随机≈n/N=9%，是下界）")
-    for m in ("random","thresh","spring"):
+    for m in ("random","thresh","window"):
         iou,rows=run(mode=m)
         print(f"{m:<10}{iou:>7.3f}")
     print("\nthresh 的周期表现：")
