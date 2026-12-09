@@ -21,7 +21,7 @@
 | 机制 | 一句话 |
 |---|---|
 | **hop** | 每条内容带一个"离原文几跳"的号。压缩才 +1，复述不升，满 10 次锁定 |
-| **势能弹簧** | 窗口 = `2s − h`。`s` 是当下，`h` 是上一刻，差是"压了多少"，而压了多少就得弹多少 |
+| **扰动窗口** | 窗口 = `s + λ·e`。`s` 是当下，`h` 是一阶滞后，`e = s − h` 是扰动值；λ 是提前量，λ=1 时就是 `2s − h` |
 | **引用驱动建边** | 剪掉引用度最低的边，从引用度最高的下游成环接回来。总边数守恒 |
 
 ## 三个已经量出来的结论
@@ -62,7 +62,7 @@ K=1 时每个弱分量恰好一个环（functional graph）；K 一过 1 就出�
 |---|---|---|---|
 | 随机 | 0.060 | 0.242 | 0.452 |
 | 进度 `cnt/p` | 0.278 | 0.466 | 0.674 |
-| **弹簧 `2·(cnt/p) − 上次`** | **0.287** | **0.489** | **0.710** |
+| **窗口 `s + e`**（λ=1，即 `2·(cnt/p) − 上次`） | **0.287** | **0.489** | **0.710** |
 
 （数字是"预测的 7 个位 vs 下一轮实际放电"的 IoU）
 
@@ -75,12 +75,12 @@ K=1 时每个弱分量恰好一个环（functional graph）；K 一过 1 就出�
 `s` 和 `h` 不是函数，是**两张表**。`e` 是两张表逐格相减。代码就三行：
 
 ```python
-prog[i] = cnt[i] / P[i] if 不在不应期 else 0
-pred    = 2*prog - prog_prev
-window  = 排序取前 n
+prog[i] = cnt[i] / P[i] if 不在不应期 else 0      # 当下 s
+e[i]    = prog[i] - h[i]                           # 扰动值
+window  = 排序取前 n 的 (prog + lam*e)             # 往前带 λ 步
 ```
 
-有限差分是动力学的零模型：不猜形状，只量坡度。它只能看一阶，转弯会跟丢——而跟丢的时候 `|e|` 会变大。所以 `e` 只有一个用法：**变大就是该记新东西的信号**。没有别的含义，也不需要别的名字。
+有限差分是动力学的零模型：不猜形状，只量坡度。`h` 是池子的一阶滞后，`s` 是当下，`e = s − h` 就是这一刻池子被推了多远——叫扰动值，不叫惊奇，也没有"该记新东西"的意思。它只有一个用法：**给窗口带路**。窗口在 t 读出、在 t+δ 才写，只读 `s` 就会落后 δ 步；把 `e` 带上，窗口就是个提前量。λ 由读写延迟和池子的信噪比定，池子越吵越往 0 收，不训练。λ=1 就是下面那张表测的弹簧特例。
 
 ## 怎么跑
 
@@ -103,7 +103,7 @@ cd exp && python kscan.py    # K 扫描：巨环相变
 
 A sparse threshold-network memory with the same operator at every node.
 Three additions over a plain reservoir: **hop tags** (compression depth, locked after 10),
-a **spring window** (`2s − h`, finite difference, never a fitted dynamics), and
+a **perturbation window** (`s + λ·(s−h)`, the readout carried forward by the read-write gap; `λ=1` is the `2s−h` spring), and
 **citation-driven rewiring** (prune lowest-cited edge, regrow a cycle; edge count conserved).
 All numbers in this repo are reproducible with `python core.py`; none are estimated.
 
