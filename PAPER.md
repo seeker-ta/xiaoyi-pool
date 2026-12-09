@@ -8,6 +8,8 @@ December 2026 · <https://github.com/seeker-ta/xiaoyi-pool>
 
 A threshold-based pool network keeps a small working-memory window as an interface to a large, homogeneous population of leaky accumulators. We show that this window is naturally written as `w = s + λ·e`, where `s` is the current firing-progress observable and `e = s − h` is the perturbation value of a first-order lag `h`. We argue this is an **inertial extrapolation**: it reproduces the pool's next state within its coherence time, and it does not predict, evaluate, or gate content. The "surprise" construct currently used to describe working-memory updating reduces, at the read–write layer, to a velocity term; at the weight-learning layer it retains content. We state the minimal model, its boundaries, a small numerical check (cosine alignment .971→.986 at δ=2, .781→.853 at δ=6, .376→.462 at δ=12), and the exact conditions under which the claim fails.
 
+**Position.** The claim does not depend on this particular pool. Any system that (i) reads at `t` and writes at `t+δ`, and (ii) keeps a first-order lag of its own observable, exhibits the same window: a few steps of anticipation, not prediction. The pool below is an instance, not the argument.
+
 ## 1. The model
 
 **Pool.** N = 320 threshold nodes, homogeneous. Each node accumulates citations in its own counter, emits when `cnt ≥ p`, enters a refractory period `R`, and overwrites its single slot. There are no special layers.

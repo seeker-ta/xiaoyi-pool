@@ -37,6 +37,7 @@
 
 <h2>Abstract</h2>
 <p class="abstract">A threshold-based pool network keeps a small working-memory window as an interface to a large, homogeneous population of leaky accumulators. We show that this window is naturally written as <code>w = s + λ·e</code>, where <code>s</code> is the current firing-progress observable and <code>e = s − h</code> is the perturbation value of a first-order lag <code>h</code>. This is an <b>inertial extrapolation</b>: it reproduces the pool's next state within its coherence time, and it does not predict, evaluate, or gate content. The "surprise" construct currently used to describe working-memory updating reduces, at the read–write layer, to a velocity term; at the weight-learning layer it retains content. We state the minimal model, its boundaries, a small numerical check (.971→.986 at δ=2; .781→.853 at δ=6; .376→.462 at δ=12), and the exact conditions under which the claim fails.</p>
+<p class="abstract"><b>Position.</b> The claim does not depend on this particular pool. Any system that (i) reads at <code>t</code> and writes at <code>t+δ</code>, and (ii) keeps a first-order lag of its own observable, exhibits the same window: a few steps of anticipation, not prediction. The pool below is an instance, not the argument.</p>
 
 <h2>1. The model</h2>
 <p><b>Pool.</b> N = 320 threshold nodes, homogeneous. Each node accumulates citations in its own counter, emits when <code>cnt ≥ p</code>, enters a refractory period <code>R</code>, and overwrites its single slot. There are no special layers.</p>
