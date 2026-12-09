@@ -13,7 +13,7 @@
 
 ```
 core.py        Pool（awake/replay/ring_move/cite_move/rand_move/scc/tri3/gini）+ run_cycle
-hippo_v2.py    海马体：弹簧窗口 + 放大系数 G=N/n，三档对照（随机/进度/弹簧）
+hippo_v2.py    海马体：扰动窗口 + 放大系数 G=N/n，三档对照（随机/进度/扰动窗口）
 hippo.py       海马体 v0（rollout 选窗口版），已被 hippo_v2 取代，留作对照
 stream.py/.npz 判据流（冻结）：10000 条，主题24/属性16/值4056/波峰5%，seed 20261206
 SPEC.md        架构规格
@@ -26,12 +26,12 @@ old/           KV 时代与早期符号槽脚本（kv*.py layer*.py wm*.py …�
 ## 怎么跑
 
 ```bash
-cd . && python core.py          # 冒烟测试：成环保核 / 随机拆核，约 1 分钟
-cd . && python hippo_v2.py      # 窗口策略：随机 / 进度 / 弹簧（IoU）
-cd ./exp && python kscan.py     # K 扫描：巨 SCC 相变在 K=1
+python core.py          # 冒烟测试：成环保核 / 随机拆核，约 1 分钟
+python hippo_v2.py      # 窗口策略：随机 / 进度 / 扰动窗口（IoU）
+cd exp && python kscan.py    # K 扫描：巨 SCC 相变在 K=1
 ```
 
-服务器 `localhost` 关着，要用再开；Qwen3-4B 在 `models/`。
+本地 numpy 即可跑，不需要 GPU。
 
 ## 现在的状态
 
