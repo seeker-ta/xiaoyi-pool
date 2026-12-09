@@ -4,6 +4,9 @@
   "creators": [
     {
       "name": "seeker-ta"
+    },
+    {
+      "name": "DeepSeek Harness (AI assistant, deepseek-flash)"
     }
   ],
   "upload_type": "publication",

@@ -1,7 +1,7 @@
 # The working-memory window is inertial extrapolation, not surprise
 
-**seeker-ta**
-with DeepSeek Harness (AI assistant, deepseek-flash)
+**seeker-ta · DeepSeek Harness**
+(DeepSeek Harness: AI assistant, deepseek-flash)
 December 2026 · <https://github.com/seeker-ta/xiaoyi-pool>
 
 ## Abstract
@@ -75,3 +75,5 @@ Code and documents: `core.py`, `hippo.py`, `exp/mini_snn.py`, `SPEC.md`, `HANDOF
 1. R. Landauer, "Irreversibility and heat generation in the computing process," *IBM Journal of Research and Development* 5(3): 183–191, 1961.
 
 > Writing assistance: DeepSeek Harness (AI agent, deepseek-flash) drafted and prepared this text under the author's direction; all claims were stated by the author and verified against the repository scripts.
+
+> **Author note.** DeepSeek Harness is an AI assistant, listed as co-author at the author's discretion. It drafted the text, checked the claims against the repository scripts, and prepared the numerical tables. It cannot bear responsibility; responsibility for every claim rests with seeker-ta.
