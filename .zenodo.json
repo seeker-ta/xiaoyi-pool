@@ -1,0 +1,28 @@
+{
+  "title": "The working-memory window is inertial extrapolation, not surprise",
+  "description": "A threshold-based pool network keeps a small working-memory window as an interface to a large homogeneous population of leaky accumulators. The window is a write w = s + lambda*e, an inertial extrapolation of the perturbation value e = s - h; it does not predict, evaluate, or gate content. The 'surprise' construct used to describe working-memory updating reduces, at the read-write layer, to a velocity term. We state the minimal model, its boundaries, a minimal numerical check, and how to falsify the claim. Written with the assistance of DeepSeek Harness (AI agent, deepseek-flash).",
+  "creators": [
+    {
+      "name": "seeker-ta"
+    }
+  ],
+  "upload_type": "publication",
+  "publication_type": "technicalnote",
+  "access_right": "open",
+  "license": "MIT",
+  "keywords": [
+    "working memory",
+    "inertial extrapolation",
+    "predictive coding",
+    "surprise",
+    "reservoir computing",
+    "threshold networks"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/seeker-ta/xiaoyi-pool",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}

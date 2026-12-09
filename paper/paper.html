@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The working-memory window is inertial extrapolation, not surprise</title>
+<style>
+  @page { size: A4; margin: 18mm 20mm; }
+  html { font-size: 10.5pt; }
+  body { font-family: "Georgia", "Times New Roman", serif; color: #111; line-height: 1.45; max-width: 100%; margin: 0; }
+  h1 { font-size: 17pt; line-height: 1.25; margin: 0 0 4mm; font-weight: 700; }
+  .subtitle { font-size: 11pt; font-style: italic; color: #444; margin-bottom: 6mm; }
+  .byline { font-size: 10pt; margin-bottom: 1mm; }
+  .meta { font-size: 9pt; color: #555; margin-bottom: 8mm; }
+  h2 { font-size: 12pt; margin: 6mm 0 2mm; }
+  h3 { font-size: 10.5pt; margin: 4mm 0 1mm; font-style: italic; }
+  p { margin: 0 0 2.4mm; text-align: justify; }
+  ul, ol { margin: 0 0 2.4mm; padding-left: 6mm; }
+  li { margin-bottom: 1.2mm; }
+  code { font-family: "Consolas", monospace; font-size: 9pt; background: #f2f2f2; padding: 0 1px; }
+  table { border-collapse: collapse; width: 100%; margin: 2mm 0 4mm; font-size: 9.5pt; }
+  th, td { border: 1px solid #999; padding: 2mm 2.5mm; text-align: left; vertical-align: top; }
+  th { background: #eee; font-weight: 700; }
+  blockquote { margin: 2mm 0 3mm 4mm; padding-left: 3mm; border-left: 2px solid #aaa; color: #333; }
+  .abstract { font-size: 10pt; }
+  .refs li { font-size: 9.5pt; }
+  .small { font-size: 9pt; color: #444; }
+  .footer-note { margin-top: 6mm; font-size: 8.5pt; color: #666; }
+</style>
+</head>
+<body>
+
+<h1>The working-memory window is inertial extrapolation, not&nbsp;surprise</h1>
+<div class="subtitle">A minimal model, its boundaries, and what it says about predictive accounts of working memory</div>
+
+<div class="byline"><b>seeker-ta</b> &nbsp;·&nbsp; with DeepSeek Harness (AI assistant, deepseek-flash)</div>
+<div class="meta">December 2026 &nbsp;·&nbsp; <a href="https://github.com/seeker-ta/xiaoyi-pool">github.com/seeker-ta/xiaoyi-pool</a> &nbsp;·&nbsp; Technical report</div>
+
+<h2>Abstract</h2>
+<p class="abstract">A threshold-based pool network keeps a small working-memory window as an interface to a large, homogeneous population of leaky accumulators. We show that this window is naturally written as <code>w = s + λ·e</code>, where <code>s</code> is the current firing-progress observable and <code>e = s − h</code> is the perturbation value of a first-order lag <code>h</code>. This is an <b>inertial extrapolation</b>: it reproduces the pool's next state within its coherence time, and it does not predict, evaluate, or gate content. The "surprise" construct currently used to describe working-memory updating reduces, at the read–write layer, to a velocity term; at the weight-learning layer it retains content. We state the minimal model, its boundaries, a small numerical check (.971→.986 at δ=2; .781→.853 at δ=6; .376→.462 at δ=12), and the exact conditions under which the claim fails.</p>
+
+<h2>1. The model</h2>
+<p><b>Pool.</b> N = 320 threshold nodes, homogeneous. Each node accumulates citations in its own counter, emits when <code>cnt ≥ p</code>, enters a refractory period <code>R</code>, and overwrites its single slot. There are no special layers.</p>
+<p><b>Window.</b> The main window is 3 own recent rounds plus <code>n</code> mirror segments (<code>n = 7</code>). At each step: <code>s</code> is the firing progress <code>cnt/p</code> for non-refractory nodes; <code>h</code> is its first-order lag; <code>e = s − h</code> is the perturbation value; and <code>w = top_n(s + λ·e)</code> is the window, applied as a write with injection amplification <code>G = N/n</code>. At λ = 1 this is the classical spring <code>2s − h</code>, valid only on pools where read and write come in pairs.</p>
+<p><b>No gate.</b> Whether to write is decided by the cortex (citation-driven edge rewiring), not by the hippocampus. The hippocampus sets no write gate, no surprise detector, no priority, and no archival layer.</p>
+
+<h2>2. Reading the literature</h2>
+<table>
+<tr><th>Claim in the literature</th><th>What it maps to here</th></tr>
+<tr><td>Working memory has limited capacity</td><td>The window is an <b>interface, not a store</b>: only the n slots needed for the next step</td></tr>
+<tr><td>Predictive coding / position</td><td><code>e</code> is a <b>velocity term</b>; finite differences, no dynamics fitting</td></tr>
+<tr><td>Surprise / salience</td><td>Large <code>e</code> only says the pool was pushed; no gate; surprise retains content only at the weight-learning layer</td></tr>
+</table>
+<p>In one sentence: <b><code>e</code> is velocity; the window is inertial extrapolation.</b> Renaming velocity "surprise" and learning a gate for "should I update" amounts to bolting a learned brake onto an inertial frame — but nobody is driving, so the window only needs to keep moving by inertia. "Surprise" is not empty in the weight-learning layer: prediction error does drive updates there. It degenerates into velocity at the read–write layer of working memory, where a free inertial extrapolation has been packaged as a learned causal inference.</p>
+
+<h2>3. Boundaries</h2>
+<p>The claim is stated to make the failure modes explicit.</p>
+<ol>
+<li><b>Hidden velocity.</b> <code>h</code> measures <code>s</code>. If the driving state is not observable in <code>s</code>, then <code>e</code> is not a speed term but a delayed one — the model is mis-specified.</li>
+<li><b>Regime switching.</b> Two inertial frames cannot be represented by one <code>h</code>; a single window then tracks neither.</li>
+<li><b>Noise.</b> In a high-dimensional noisy readout, <code>h</code> itself needs an estimator; λ should shrink toward 0, becoming a pass-through of the current reading.</li>
+<li><b>Coherence time.</b> Anticipation is exact only while the copy and the pool stay in step; beyond that horizon the equivalence breaks and anticipation degrades into guesswork. The horizon is set by the pool's dynamics, not by an arbitrary constant.</li>
+<li><b>λ is not derived.</b> A mass-ratio argument suggests <code>λ ≈ 2m<sub>s</sub>/(m<sub>s</sub>+m<sub>h</sub>)</code>, but 7 edges versus thousands of edges makes a plain division doubtful and a quadratic term possible. The implementation hardcodes a constant pending measurement: with the prefrontal source off, fit the median of <code>(w − s)/e</code>.</li>
+</ol>
+
+<h2>4. Minimal numerical check</h2>
+<p><code>exp/mini_snn.py</code>: 320 tuning units, delayed clean truth, cosine alignment between <code>w(t)</code> and <code>s(t+δ)</code>.</p>
+<table>
+<tr><th>delay δ</th><th>read <code>s</code> only</th><th>window with <code>e</code></th></tr>
+<tr><td>2</td><td>.971</td><td>.986</td></tr>
+<tr><td>6</td><td>.781</td><td>.853</td></tr>
+<tr><td>12</td><td>.376</td><td>.462</td></tr>
+</table>
+<p class="small"><b>Caveat.</b> The rig only shows that carrying <code>e</code> beats reading <code>s</code> alone. The λ it sweeps is fitted to the alignment metric; it does not test the mass-ratio form and does not give the real pool's λ magnitude.</p>
+
+<h2>5. What to measure, and how to falsify</h2>
+<ul>
+<li><b>Measure δ first</b> (read–write delay). Window turnover above ~50% basically means δ is misestimated; λ is not decided by tuning.</li>
+<li><b>Steady state.</b> With the prefrontal source off, the mean of <code>e</code> should be zero — a statistical statement, not a gate. The pool's own micro-perturbations are absorbed by <code>h</code>; only the mesoscale push from the prefrontal source displaces the equilibrium.</li>
+<li><b>Prediction vs. anticipation.</b> The model requires only that the window be a time-shifted copy, <code>w(t) ≈ s(t+Δ)</code>. Any experiment showing the window extrapolating non-inertially, or showing that a learned gate is necessary, falsifies the account.</li>
+<li><b>Dream.</b> Movement of the window without input is the prefrontal push itself, not retrieval.</li>
+</ul>
+
+<h2>6. Reproducibility</h2>
+<p>Code and documents: <code>core.py</code>, <code>hippo.py</code>, <code>exp/mini_snn.py</code>, <code>SPEC.md</code>, <code>HANDOFF.md</code>, <code>HIPPOCAMPUS.md</code> (Chinese), <code>HIPPOCAMPUS.en.md</code> (this text in full). The SPEC's prohibitions apply unchanged: no write gate, no surprise gate, no content gate, no priority, no indexing, no archival layer.</p>
+
+<h2>References</h2>
+<ol class="refs">
+<li>R. Landauer, "Irreversibility and heat generation in the computing process," <i>IBM Journal of Research and Development</i> 5(3): 183–191, 1961.</li>
+</ol>
+
+<div class="footer-note"><b>Writing assistance.</b> DeepSeek Harness (AI agent, deepseek-flash) drafted and prepared this text under the author's direction; all claims were stated by the author and verified against the repository scripts.</div>
+
+</body>
+</html>

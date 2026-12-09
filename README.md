@@ -4,6 +4,8 @@
 > 一个算子，一张图。前馈和递归是同一张图上的两种边。
 
 > 只想看海马体怎么设计？三句话，[`HIPPOCAMPUS.md`](HIPPOCAMPUS.md)（English: [`HIPPOCAMPUS.en.md`](HIPPOCAMPUS.en.md)）。
+>
+> 技术报告 / 论文：[`PAPER.md`](PAPER.md) · [PDF](paper/hippocampus-window.pdf)。
 
 ---
 
