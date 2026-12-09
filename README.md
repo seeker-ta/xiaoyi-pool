@@ -23,7 +23,7 @@
 | 机制 | 一句话 |
 |---|---|
 | **hop** | 每条内容带一个"离原文几跳"的号。压缩才 +1，复述不升，满 10 次锁定 |
-| **扰动窗口** | 窗口 = `s + λ·e`。`s` 是当下，`h` 是一阶滞后，`e = s − h` 是扰动值；λ = 2m_s/(m_s+m_h)，只由质量比定；λ=1 时就是 `2s − h` |
+| **扰动窗口** | 窗口 = `s + λ·e`。`s` 是当下，`h` 是一阶滞后，`e = s − h` 是扰动值；λ 先写死为常数（质量比的函数，具体待实测）；λ=1 时就是 `2s − h` |
 | **引用驱动建边** | 剪掉引用度最低的边，从引用度最高的下游成环接回来。总边数守恒 |
 
 ## 三个已经量出来的结论
@@ -82,7 +82,7 @@ e[i]    = prog[i] - h[i]                           # 扰动值
 window  = 排序取前 n 的 (prog + lam*e)             # 往前带 λ 步
 ```
 
-有限差分是动力学的零模型：不猜形状，只量坡度。`h` 是池子的一阶滞后，`s` 是当下，`e = s − h` 就是这一刻池子被推了多远——叫扰动值，不叫惊奇，也没有"该记新东西"的意思。它只有一个用法：**给窗口带路**。窗口在 t 读出、在 t+δ 才写，只读 `s` 就会落后 δ 步；把 `e` 带上，窗口就是个提前量。λ = 2m_s/(m_s+m_h)，只由质量比定，不训练。λ=1 就是下面那张表测的特例。
+有限差分是动力学的零模型：不猜形状，只量坡度。`h` 是池子的一阶滞后，`s` 是当下，`e = s − h` 就是这一刻池子被推了多远——叫扰动值，不叫惊奇，也没有"该记新东西"的意思。它只有一个用法：**给窗口带路**。窗口在 t 读出、在 t+δ 才写，只读 `s` 就会落后 δ 步；把 `e` 带上，窗口就是个提前量。λ 先写死为常数（质量比的函数，具体待实测），不训练。λ=1 就是下面那张表测的特例。
 
 ## 怎么跑
 
@@ -106,7 +106,7 @@ cd exp && python kscan.py    # K 扫描：巨环相变
 
 A sparse threshold-network memory with the same operator at every node.
 Three additions over a plain reservoir: **hop tags** (compression depth, locked after 10),
-a **perturbation window** (`s + λ·(s−h)`, the readout carried forward by the read-write gap, λ = 2m_s/(m_s+m_h) set by the mass ratio; `λ=1` is the `2s−h` spring), and
+a **perturbation window** (`s + λ·(s−h)`, the readout carried forward by the read-write gap, λ a hardcoded constant for now, mass-ratio form TBD; `λ=1` is the `2s−h` spring), and
 **citation-driven rewiring** (prune lowest-cited edge, regrow a cycle; edge count conserved).
 All numbers in this repo are reproducible with `python core.py`; none are estimated.
 
