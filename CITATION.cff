@@ -9,6 +9,7 @@ version: "1.0.0"
 date-released: "2026-12-10"
 license: MIT
 url: "https://github.com/seeker-ta/xiaoyi-pool"
+doi: "10.5281/zenodo.25026437"
 repository-code: "https://github.com/seeker-ta/xiaoyi-pool"
 keywords:
   - working memory
