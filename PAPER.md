@@ -70,6 +70,12 @@ Caveat: the rig only shows that carrying `e` beats reading `s` alone. The λ it 
 
 Code and documents: `core.py`, `hippo.py`, `exp/mini_snn.py`, `SPEC.md`, `HANDOFF.md`, `HIPPOCAMPUS.md` (Chinese), `HIPPOCAMPUS.en.md` (this text in full). The SPEC's prohibitions apply unchanged: no write gate, no surprise gate, no content gate, no priority, no indexing, no archival layer.
 
+## In the author's words
+
+> 如果一定要说他预测未来，那一起看广义相对论吧。— seeker-ta
+
+("If you insist that it predicts the future, then let us look at general relativity together." — the author's phrasing, kept verbatim.)
+
 ## References
 
 1. R. Landauer, "Irreversibility and heat generation in the computing process," *IBM Journal of Research and Development* 5(3): 183–191, 1961.
