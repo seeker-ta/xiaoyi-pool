@@ -2,7 +2,7 @@
 
 Concept DOI: 10.5281/zenodo.25026436 (latest version: v1.0.3, 10.5281/zenodo.25026541)
 Repo: https://github.com/seeker-ta/xiaoyi-pool
-Figure: `paper/fig-window.png`
+Figure: `paper/fig-pendulum.png`
 
 ## English (primary)
 
@@ -54,7 +54,7 @@ If you insist it predicts the future — let's look at general relativity togeth
 
 ## Posting notes
 
-- Attach `paper/fig-window.png` to tweet 2.
+- Attach `paper/fig-pendulum.png` to tweet 2.
 - Tweet 7 is the link tweet; X may down-rank external links, so post 1–6, then the link in a reply.
 - Pin tweet 1.
 - Hashtags (optional, keep minimal): #neuroscience #workingmemory
