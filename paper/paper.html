@@ -73,6 +73,18 @@
 </table>
 <p class="small"><b>Caveat.</b> The rig only shows that carrying <code>e</code> beats reading <code>s</code> alone. The λ it sweeps is fitted to the alignment metric; it does not test the mass-ratio form and does not give the real pool's λ magnitude.</p>
 
+<h2>4a. Ablation: is a surprise gate necessary?</h2>
+<p><code>exp/ablation_logp.py</code> (same rig, δ=6). A "surprise event" is <code>|e|</code> above its 80th percentile on the training half; a gated window updates only when such an event fires, a weighted one scales the lead by <code>|e|/q90</code>. A supervised linear map <code>(s, e) → s(t+δ)</code> is included as a control.</p>
+<table>
+<tr><th>condition</th><th>cos@320</th><th>cos@top-7</th></tr>
+<tr><td>read <code>s</code> only</td><td>.781</td><td>.975</td></tr>
+<tr><td>inertial <code>w = s + 1.5·e</code></td><td>.853</td><td>.983</td></tr>
+<tr><td>+ surprise gate (<code>|e| &gt; q80</code>)</td><td>.674</td><td>.940</td></tr>
+<tr><td>+ surprise weighting</td><td>.837</td><td>.983</td></tr>
+<tr><td>learned map (control)</td><td>.999</td><td>1.000</td></tr>
+</table>
+<p class="small">The gate freezes the window on 80% of test steps and costs about 0.18 in alignment: adding "surprise" to an inertial window is not a refinement, it is a large loss. Reweighting by surprise magnitude is indistinguishable from the fixed window. The learned map is a control on task difficulty, not a competitor &mdash; it says the toy dynamics are easy to fit, so the mechanism's value is not accuracy but that it needs no fitting at all.</p>
+
 <h2>5. What to measure, and how to falsify</h2>
 <ul>
 <li><b>Measure δ first</b> (read–write delay). Window turnover above ~50% basically means δ is misestimated; λ is not decided by tuning.</li>

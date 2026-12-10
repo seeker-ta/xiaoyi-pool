@@ -59,6 +59,20 @@ The claim is stated to make the failure modes explicit.
 
 Caveat: the rig only shows that carrying `e` beats reading `s` alone. The λ it sweeps is fitted to the alignment metric; it does not test the mass-ratio form and does not give the real pool's λ magnitude.
 
+### Ablation: is a surprise gate necessary?
+
+`exp/ablation_logp.py` (same rig, δ=6). A "surprise event" is `|e|` above its 80th percentile on the training half; a gated window updates only when such an event fires, a weighted one scales the lead by `|e|/q90`. A supervised linear map `(s, e) → s(t+δ)` is included as a control.
+
+| condition | cos@320 | cos@top-7 |
+|---|---|---|
+| read `s` only | .781 | .975 |
+| inertial `w = s + 1.5·e` | .853 | .983 |
+| + surprise gate (`|e| > q80`) | .674 | .940 |
+| + surprise weighting | .837 | .983 |
+| learned map (control) | .999 | 1.000 |
+
+The gate freezes the window on 80% of test steps and costs about 0.18 in alignment: adding "surprise" to an inertial window is not a refinement, it is a large loss. Reweighting by surprise magnitude is indistinguishable from the fixed window. The learned map is a control on task difficulty, not a competitor — it says the toy dynamics are easy to fit, so the mechanism's value is not accuracy but that it needs no fitting at all.
+
 ## 5. What to measure, and how to falsify
 
 - **Measure δ first** (read–write delay). Window turnover above ~50% basically means δ is misestimated; λ is not decided by tuning.
