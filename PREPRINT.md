@@ -21,7 +21,7 @@ The AI co-authorship stays on the GitHub/Zenodo record and in the PDF byline, an
 
 ## Abstract
 
-> A threshold-based pool network keeps a small working-memory window as an interface to a large, homogeneous population of leaky accumulators. We show that this window is naturally written as w = s + λ·e, where s is the current firing-progress observable and e = s − h is the perturbation value of a first-order lag h. We argue this is an inertial extrapolation: it reproduces the pool's next state within its coherence time, and it does not predict, evaluate, or gate content. The "surprise" construct currently used to describe working-memory updating reduces, at the read–write layer, to a velocity term; at the weight-learning layer it retains content. We state the minimal model, its boundaries, a small numerical check, and the exact conditions under which the claim fails.
+> A threshold-based pool network keeps a small working-memory window as an interface to a large, homogeneous population of leaky accumulators. We show that this window is naturally written as w = s + λ·e, where s is the current firing-progress observable and e = s − h is the perturbation value of a first-order lag h. We argue this is an inertial extrapolation: it reproduces the pool's next state within its coherence time, and it does not predict, evaluate, or gate content. The "surprise" construct currently used to describe working-memory updating reduces, at the read–write layer, to a velocity term; at the weight-learning layer it retains content. A controlled ablation shows that a surprise gate on the window freezes it on most steps and costs alignment, while surprise weighting is indistinguishable from the fixed window. We state the minimal model, its boundaries, a small numerical check, the ablation, and the exact conditions under which the claim fails.
 
 ## Acknowledgements (disclosure)
 
@@ -31,7 +31,7 @@ The AI co-authorship stays on the GitHub/Zenodo record and in the PDF byline, an
 
 - **Conflict of interest:** none.
 - **Funding:** none.
-- **Data and code availability:** https://github.com/seeker-ta/xiaoyi-pool (Zenodo DOI 10.5281/zenodo.25026436).
+- **Data and code availability:** https://github.com/seeker-ta/xiaoyi-pool (concept DOI 10.5281/zenodo.25026436; this version 10.5281/zenodo.25049536).
 - **AI use:** see Acknowledgements.
 
 ## Steps (≈20 minutes)
