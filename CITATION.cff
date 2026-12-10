@@ -1,16 +1,16 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
 title: "The working-memory window is inertial extrapolation, not surprise"
-abstract: "A threshold-based pool network keeps a small working-memory window as an interface to a large homogeneous population of leaky accumulators. The window is a write w = s + lambda*e, an inertial extrapolation of the perturbation value e = s - h; it does not predict, evaluate, or gate content. A minimal model, its boundaries, and a minimal numerical check are given."
+abstract: "A threshold-based pool network keeps a small working-memory window as an interface to a large homogeneous population of leaky accumulators. The window is a write w = s + lambda*e, an inertial extrapolation of the perturbation value e = s - h; it does not predict, evaluate, or gate content. A controlled ablation shows that a surprise (-log p) gate on the window freezes it and costs alignment, while surprise weighting is indistinguishable from the fixed window. A minimal model, its boundaries, and a minimal numerical check are given."
 authors:
   - family-names: "seeker-ta"
     given-names: "seeker-ta"
   - name: "DeepSeek Harness (AI assistant, deepseek-flash)"
-version: "1.0.0"
+version: "1.0.4"
 date-released: "2026-12-10"
 license: MIT
 url: "https://github.com/seeker-ta/xiaoyi-pool"
-doi: "10.5281/zenodo.25026437"
+doi: "10.5281/zenodo.25049536"
 repository-code: "https://github.com/seeker-ta/xiaoyi-pool"
 keywords:
   - working memory
