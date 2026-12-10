@@ -32,7 +32,7 @@
 <h1>The working-memory window is inertial extrapolation, not&nbsp;surprise</h1>
 <div class="subtitle">A minimal model, its boundaries, and what it says about predictive accounts of working memory</div>
 
-<div class="byline"><b>seeker-ta</b> &nbsp;·&nbsp; <b>DeepSeek Harness</b> <span class="small">(AI assistant, deepseek-flash)</span></div>
+<div class="byline"><b>seeker-ta</b></div>
 <div class="meta">December 2026 &nbsp;·&nbsp; <a href="https://github.com/seeker-ta/xiaoyi-pool">github.com/seeker-ta/xiaoyi-pool</a> &nbsp;·&nbsp; Technical report</div>
 
 <h2>Abstract</h2>
@@ -43,6 +43,10 @@
 <p><b>Pool.</b> N = 320 threshold nodes, homogeneous. Each node accumulates citations in its own counter, emits when <code>cnt ≥ p</code>, enters a refractory period <code>R</code>, and overwrites its single slot. There are no special layers.</p>
 <p><b>Window.</b> The main window is 3 own recent rounds plus <code>n</code> mirror segments (<code>n = 7</code>). At each step: <code>s</code> is the firing progress <code>cnt/p</code> for non-refractory nodes; <code>h</code> is its first-order lag; <code>e = s − h</code> is the perturbation value; and <code>w = top_n(s + λ·e)</code> is the window, applied as a write with injection amplification <code>G = N/n</code>. At λ = 1 this is the classical spring <code>2s − h</code>, valid only on pools where read and write come in pairs.</p>
 <p><b>No gate.</b> Whether to write is decided by the cortex (citation-driven edge rewiring), not by the hippocampus. The hippocampus sets no write gate, no surprise detector, no priority, and no archival layer.</p>
+
+<h2>1.1 The physics of the lead</h2>
+<p>The window is a <b>time-shifted copy</b>: <code>w(t) ≈ s(t+Δ)</code>. Newtonian mechanics suffices — copy the structure and let the copy run a few steps early; information is carried by the structure, so copying the structure copies the future, with no inference and no model.</p>
+<p>Relativity is the language for "earlier", not the mechanism. Two identical clocks at different gravitational potentials run at different rates, <code>Δt/t = ΔΦ/c²</code>; the clock at higher potential is ahead. That gives "a few steps into the future" a well-defined metric — and a bound: the copy leads only while the two stay in step. The lead itself is Newtonian.</p>
 
 <h2>2. Reading the literature</h2>
 <table>
@@ -105,8 +109,7 @@
 <li>R. Landauer, "Irreversibility and heat generation in the computing process," <i>IBM Journal of Research and Development</i> 5(3): 183–191, 1961.</li>
 </ol>
 
-<div class="footer-note"><b>Writing assistance.</b> DeepSeek Harness (AI agent, deepseek-flash) drafted and prepared this text under the author's direction; all claims were stated by the author and verified against the repository scripts.</div>
-<div class="footer-note"><b>Author note.</b> DeepSeek Harness is an AI assistant, listed as co-author at the author's discretion. It drafted the text, checked the claims against the repository scripts, and prepared the numerical tables. It cannot bear responsibility; responsibility for every claim rests with seeker-ta.</div>
+<div class="footer-note"><b>Acknowledgement.</b> DeepSeek Harness (AI agent, deepseek-flash) drafted this text and prepared the numerical tables under the author's direction; all claims are the author's and were checked against the repository scripts. Under arXiv policy the AI assistant is not listed as an author; responsibility for every claim rests with the author.</div>
 
 </body>
 </html>

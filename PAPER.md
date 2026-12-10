@@ -1,7 +1,7 @@
 # The working-memory window is inertial extrapolation, not surprise
 
-**seeker-ta · DeepSeek Harness**
-(DeepSeek Harness: AI assistant, deepseek-flash)
+**seeker-ta**
+
 December 2026 · <https://github.com/seeker-ta/xiaoyi-pool>
 
 ## Abstract
@@ -24,6 +24,12 @@ A threshold-based pool network keeps a small working-memory window as an interfa
 At λ = 1 this is the classical spring `2s − h`. It is valid only on pools where read and write come in pairs.
 
 **No gate.** Whether to write is decided by the cortex (citation-driven edge rewiring), not by the hippocampus. The hippocampus sets no write gate, no surprise detector, no priority, no archival layer.
+
+## 1.1 The physics of the lead
+
+The window is a **time-shifted copy**: `w(t) ≈ s(t+Δ)`. Newtonian mechanics suffices — copy the structure and let the copy run a few steps early; information is carried by the structure, so copying the structure copies the future, with no inference and no model.
+
+Relativity is the language for "earlier", not the mechanism. Two identical clocks at different gravitational potentials run at different rates, `Δt/t = ΔΦ/c²`; the clock at higher potential is ahead. That gives "a few steps into the future" a well-defined metric — and a bound: the copy leads only while the two stay in step. The lead itself is Newtonian.
 
 ## 2. Reading the literature
 
@@ -94,6 +100,4 @@ Code and documents: `core.py`, `hippo.py`, `exp/mini_snn.py`, `SPEC.md`, `HANDOF
 
 1. R. Landauer, "Irreversibility and heat generation in the computing process," *IBM Journal of Research and Development* 5(3): 183–191, 1961.
 
-> Writing assistance: DeepSeek Harness (AI agent, deepseek-flash) drafted and prepared this text under the author's direction; all claims were stated by the author and verified against the repository scripts.
-
-> **Author note.** DeepSeek Harness is an AI assistant, listed as co-author at the author's discretion. It drafted the text, checked the claims against the repository scripts, and prepared the numerical tables. It cannot bear responsibility; responsibility for every claim rests with seeker-ta.
+> **Acknowledgement.** DeepSeek Harness (AI agent, deepseek-flash) drafted this text and prepared the numerical tables under the author's direction; all claims are the author's and were checked against the repository scripts. Under arXiv policy the AI assistant is not listed as an author; responsibility for every claim rests with the author.
