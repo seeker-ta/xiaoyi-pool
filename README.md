@@ -6,7 +6,7 @@
 > 只想看海马体怎么设计？三句话，[`HIPPOCAMPUS.md`](HIPPOCAMPUS.md)（English: [`HIPPOCAMPUS.en.md`](HIPPOCAMPUS.en.md)）。
 >
 > 技术报告 / 论文：[`PAPER.md`](PAPER.md) · [PDF](paper/hippocampus-window.pdf)。
-> DOI: [10.5281/zenodo.25049536](https://doi.org/10.5281/zenodo.25049536)（最新版；概念 DOI [10.5281/zenodo.25026436](https://doi.org/10.5281/zenodo.25026436) 永远指向最新版本）
+> DOI: [10.5281/zenodo.25049957](https://doi.org/10.5281/zenodo.25049957)（最新版；概念 DOI [10.5281/zenodo.25026436](https://doi.org/10.5281/zenodo.25026436) 永远指向最新版本）
 
 ---
 

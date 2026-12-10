@@ -31,7 +31,7 @@ The AI co-authorship stays on the GitHub/Zenodo record and in the PDF byline, an
 
 - **Conflict of interest:** none.
 - **Funding:** none.
-- **Data and code availability:** https://github.com/seeker-ta/xiaoyi-pool (concept DOI 10.5281/zenodo.25026436; this version 10.5281/zenodo.25049536).
+- **Data and code availability:** https://github.com/seeker-ta/xiaoyi-pool (concept DOI 10.5281/zenodo.25026436; this version 10.5281/zenodo.25049957).
 - **AI use:** see Acknowledgements.
 
 ## Steps (≈20 minutes)
