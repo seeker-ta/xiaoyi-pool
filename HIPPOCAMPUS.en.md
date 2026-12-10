@@ -12,7 +12,7 @@
 Window = `s + λ·e`. At λ=1 this is `2s − h`, valid only on pools where read and write come in pairs.
 
 **2. λ is a function of the mass ratio, but its value is a hardcoded constant for now.**
-Elastic collision gives `2m_s/(m_s+m_h)`. But the pool is 320 nodes and thousands of edges while the window is only 7 edges — a plain division is probably wrong, and a quadratic term may be involved. Since the error is tolerable, the implementation hardcodes a constant and waits for a measurement: switch the prefrontal cortex off, kick the pool, and fit `(w − s)/e`.
+Elastic collision gives `2m_s/(m_s+m_h)`. But the pool is 320 nodes and thousands of edges while the window is only 7 edges — a plain division is probably wrong, and a quadratic term may be involved. There is also a closed-form anchor: if `h` is a first-order filter (`h ← h + (s−h)/τ`, gain `α = 1/τ`), then on a sweep `e∞ = k(1−α)/α` and `λ = δ·α/(1−α)` reproduces `s(t+δ)` exactly (`exp/leaky_closed_form.py`). With τ=6 this gives 0.4/1.2/2.4 for δ=2/6/12, matching the fitted 0.5/1.5/3 up to a constant ratio (effective α≈0.2). So measure α — one number — rather than λ; the mass-ratio form remains a separate hypothesis.
 The window is read at t and written at t+δ; reading only `s` would lag δ steps behind; carrying `e` closes that gap.
 
 **3. The window is a write, not a read; narrow mouth, large body.**
@@ -61,7 +61,7 @@ If you insist it "predicts the future", I suggest looking at general relativity:
 ## Implementation checklist
 
 1. **Nodes**: threshold + refractory + one slot, homogeneous, no special layers.
-2. **Window**: `top_n(s + λ·e)`; λ is a hardcoded constant (mass-ratio form TBD, to be measured), no sweeping or training.
+2. **Window**: `top_n(s + λ·e)`; λ has a closed-form anchor from α and δ (the mass-ratio form remains a separate hypothesis), no sweeping or training.
 3. **Amplification**: `G = N/n`, injection scaled by the cross-section ratio.
 4. **No** write gate, surprise detector, priority, or archival layer (SPEC prohibitions unchanged).
 5. **Measure δ first**: once δ exceeds the pool's memory length, no λ can save it.

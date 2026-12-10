@@ -60,7 +60,7 @@
 <li><b>Regime switching.</b> Two inertial frames cannot be represented by one <code>h</code>; a single window then tracks neither.</li>
 <li><b>Noise.</b> In a high-dimensional noisy readout, <code>h</code> itself needs an estimator; λ should shrink toward 0, becoming a pass-through of the current reading.</li>
 <li><b>Coherence time.</b> Anticipation is exact only while the copy and the pool stay in step; beyond that horizon the equivalence breaks and anticipation degrades into guesswork. The horizon is set by the pool's dynamics, not by an arbitrary constant.</li>
-<li><b>λ is not derived.</b> A mass-ratio argument suggests <code>λ ≈ 2m<sub>s</sub>/(m<sub>s</sub>+m<sub>h</sub>)</code>, but 7 edges versus thousands of edges makes a plain division doubtful and a quadratic term possible. The implementation hardcodes a constant pending measurement: with the prefrontal source off, fit the median of <code>(w − s)/e</code>.</li>
+<li><b>λ has a closed-form anchor.</b> If <code>h</code> is a first-order filter <code>h ← h + (s−h)/τ</code> (gain <code>α = 1/τ</code>), then on a sweep <code>e∞ = k(1−α)/α</code> and <code>w = s + c_n·e</code> with <code>c_n = n·α/(1−α)</code> reproduces <code>s(t+n)</code> exactly in steady state (<code>exp/leaky_closed_form.py</code>). With τ=6 this gives λ = 0.4 / 1.2 / 2.4 for δ = 2 / 6 / 12, against 0.5 / 1.5 / 3 fitted in the minimal rig — a constant ratio of 1.25, i.e. an effective α≈0.2. So measure α (one number), not λ. The mass-ratio form <code>2m<sub>s</sub>/(m<sub>s</sub>+m<sub>h</sub>)</code> remains a separate hypothesis.</li>
 </ol>
 
 <h2>4. Minimal numerical check</h2>
@@ -71,7 +71,7 @@
 <tr><td>6</td><td>.781</td><td>.853</td></tr>
 <tr><td>12</td><td>.376</td><td>.462</td></tr>
 </table>
-<p class="small"><b>Caveat.</b> The rig only shows that carrying <code>e</code> beats reading <code>s</code> alone. The λ it sweeps is fitted to the alignment metric; it does not test the mass-ratio form and does not give the real pool's λ magnitude.</p>
+<p class="small"><b>Caveat.</b> The rig only shows that carrying <code>e</code> beats reading <code>s</code> alone. The λ it sweeps is fitted to the alignment metric; it does not test the closed-form anchor above and does not give the real pool's λ magnitude.</p>
 
 <h2>4a. Ablation: is a surprise gate necessary?</h2>
 <p><code>exp/ablation_logp.py</code> (same rig, δ=6). A "surprise event" is <code>|e|</code> above its 80th percentile on the training half; a gated window updates only when such an event fires, a weighted one scales the lead by <code>|e|/q90</code>. A supervised linear map <code>(s, e) → s(t+δ)</code> is included as a control.</p>

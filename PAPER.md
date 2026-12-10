@@ -45,7 +45,7 @@ The claim is stated to make the failure modes explicit.
 2. **Regime switching.** Two inertial frames cannot be represented by one `h`; a single window then tracks neither.
 3. **Noise.** In a high-dimensional noisy readout, `h` itself needs an estimator; λ should shrink toward 0, becoming a pass-through of the current reading.
 4. **Coherence time.** Anticipation is exact only while the copy and the pool stay in step; beyond that horizon the equivalence breaks and anticipation degrades into guesswork. The horizon is set by the pool's dynamics, not by an arbitrary constant.
-5. **λ is not derived.** A mass-ratio argument suggests `λ ≈ 2m_s/(m_s+m_h)`, but 7 edges versus thousands of edges makes a plain division doubtful and a quadratic term possible. The implementation hardcodes a constant pending measurement: with the prefrontal source off, fit the median of `(w − s)/e`.
+5. **λ has a closed-form anchor.** If `h` is a first-order filter `h ← h + (s−h)/τ` (gain `α = 1/τ`), then on a sweep `e_∞ = k(1−α)/α` and `w = s + c_n·e` with `c_n = n·α/(1−α)` reproduces `s(t+n)` exactly in steady state (`exp/leaky_closed_form.py`). With τ=6 this gives λ = 0.4 / 1.2 / 2.4 for δ = 2 / 6 / 12, against 0.5 / 1.5 / 3 fitted in the minimal rig — a constant ratio of 1.25, i.e. an effective α≈0.2. So measure α (one number), not λ. The mass-ratio form `2m_s/(m_s+m_h)` remains a separate hypothesis.
 
 ## 4. Minimal numerical check
 
@@ -57,7 +57,7 @@ The claim is stated to make the failure modes explicit.
 | 6 | .781 | .853 |
 | 12 | .376 | .462 |
 
-Caveat: the rig only shows that carrying `e` beats reading `s` alone. The λ it sweeps is fitted to the alignment metric; it does not test the mass-ratio form and does not give the real pool's λ magnitude.
+Caveat: the rig only shows that carrying `e` beats reading `s` alone. The λ it sweeps is fitted to the alignment metric; it does not test the closed-form anchor above and does not give the real pool's λ magnitude.
 
 ### Ablation: is a surprise gate necessary?
 
